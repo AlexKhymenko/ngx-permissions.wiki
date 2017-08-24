@@ -1,8 +1,5 @@
 Permission helps you gain control of your routes, by using simple concepts for you to decide who can access them.
 
-> :skull: **Warning**   
-> This library is intended for simplify the client side development workflow in a role based web application. **DO NOT RELY ONLY ON THIS CHECKS FOR YOU APPLICATION SECURITY!** Client side checks can be easily bypassed, so always implement the checks on the backend!
-
 ## Installation
 
 To install this library, run:
