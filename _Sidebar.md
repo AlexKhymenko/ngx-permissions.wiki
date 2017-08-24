@@ -10,6 +10,10 @@ Usage with Angular router
 - [Usage with routes](Usage-with-routes)
 - [Lazy modules](Lazy-loading)
 
+Common use cases 
+----------------------------
+- [Common use cases routes](common-use-cases-router)
+
 Migration
 ----------------------------
 
