@@ -1,0 +1,15 @@
+Basics
+----------------------------
+
+- [Managing permissions](Managing-permissions)
+- [Managing roles](Managing-roles)
+- [Controlling access in views](Controlling-access-in-views)
+
+Usage with Angular router 
+----------------------------
+- [Usage with routes](Usage-with-routes)
+
+Migration
+----------------------------
+
+- [0.1 to 1.x](Migration-guide-0.1-to-1.x)
