@@ -1,0 +1,73 @@
+Overview
+----------------------------
+
+1. [Permission directive](#permission-directive)
+  1. [Basic usage](#basic-usage)
+
+Permission directive
+----------------------------
+  
+Permission module exposes directive `ngxPermissionsOnly` and `ngxPermissionsExcept` that can show/hide elements of your application based on set of permissions.
+
+Permission directive accepts several attributes:
+
+| Attribute             | Value                    | Description      |
+| :----------------------|:------------------------:| :----------------|
+| `ngxPermissionsOnly`     | <code>[String &#124; String[]]</code>   | Single or multiple permissions allowed to access content | 
+| `ngxPermissionsExcept`   | <code>[String &#124; String[]]</code>   | Single or multiple permissions denied to access content|
+| `(permissionsAuthorized)`   | EventEmitter       | EventEmitter emitted when authorized                         |
+| `(permissionsUnauthorized)` | EventEmitter       | EventEmitter emitted when unAuthorized                       |
+### Basic usage
+
+Directives accepts either single permission that has to be met in order to display it's content,
+You can use both `ngxPermissionsOnly` and `ngxPermissionsExcept` at the same time:
+ 
+```html
+<ng-template [ngxPermissionsOnly]="['ADMIN']" (permissionsAuthorized)="yourCustomAuthorizedFunction()" (permissionsUnauthorized)="yourCustomAuthorizedFunction()">
+    <div>You can see this text congrats</div>
+ </ng-template>
+ <ng-template [ngxPermissionsOnly]="'ADMIN'"  [ngxPermissionsExcept]="'Manager'">
+    <div>You can see this text congrats</div>
+ </ng-template>
+  <ng-template ngxPpermissionsOnly="ADMIN">
+    <div>You can see this text congrats</div>
+ </ng-template>
+ 
+ <ng-template [ngxPermissionsExcept]="['JOHNY']">
+   <div> All will see it except JOHNY</div>
+ </ng-template>
+```
+
+Or set of permissions separated by 'coma':
+
+```html
+<ng-template [ngxPermissionsOnly]="['ADMIN', 'GUEST']">
+    <div>You can see this text congrats</div>
+</ng-template>
+
+ <ng-template [ngxPermissionsExcept]="['ADMIN', 'JOHNY']">
+   <div>All will see it except admin and Johny</div>
+ </ng-template>
+  <ng-template [ngxPermissionsExcept]="['ADMIN', 'JOHNY']" [ngxPermissionsOnly]="['MANAGER']">
+    <div>All will see it except admin and Johny</div>
+  </ng-template>
+```
+
+Or just simply by *
+```html
+<div *ngxPermissionsOnly="['ADMIN', 'GUEST']">
+    <div>You can see this text congrats</div>
+</div>
+
+ <div *ngxPermissionsExcept="['ADMIN', 'JOHNY']">
+   <div>All will see it except admin and Johny</div>
+ </div>
+```
+ > Note: You cant use `*` style with other * style directives like `*ngIf`. You should wrap them. And YES i don't like it either.
+  ```html
+   <div *ngxPermissionsOnly="['ADMIN', 'GUEST']">
+    <div *ngIf="true">
+      You can see this text congrats
+    </div>
+   </div>
+   ```
