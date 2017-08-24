@@ -8,6 +8,7 @@ Basics
 Usage with Angular router 
 ----------------------------
 - [Usage with routes](Usage-with-routes)
+- [Lazy modules](Lazy-loading)
 
 Migration
 ----------------------------
