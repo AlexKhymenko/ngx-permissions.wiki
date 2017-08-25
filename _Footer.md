@@ -1,1 +1,1 @@
-Thank You for using the library and support. HAVE A GREAT DAY!
+Thank You for using the library and support 🌟 . HAVE A GREAT DAY!
