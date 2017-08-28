@@ -89,6 +89,11 @@ Or just simply by *
     <div>You can see this text congrats</div>
 </div>
 
+// To not create div use <ng-container></ng-container>
+<ng-container *ngxPermissionsOnly="['ADMIN', 'GUEST']">
+    <div>You can see this text congrats</div>
+</ng-container>
+
  <div *ngxPermissionsOnly="['THEN_BLOCK']; else elseBlock; then thenBlock">main</div>
      <ng-template #elseBlock>
          <div>elseBlock</div>
