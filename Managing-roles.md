@@ -67,7 +67,6 @@ Usage of `addRole` is very similar to `addPermissions`:
 
 ```typescript
 NgxRolesService
-  NgxPermission
   // Library will internally validate if 'listEvents' and 'editEvents' permissions are valid when checking if role is valid   
   .addRole('ADMIN', ['listEvents', 'editEvents']);  
   
