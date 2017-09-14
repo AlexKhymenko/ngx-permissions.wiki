@@ -7,7 +7,8 @@ To install this library, run:
 ```bash
 $ npm install ngx-permissions --save
 ```
-
+## Demo
+You can test library in [Plunker](https://plnkr.co/edit/n6Wa6hXg0JzI6e050wBt?p=preview)
 ## Consuming library
 
 Once you have published your library to npm, you can import your library in any Angular application by running:
