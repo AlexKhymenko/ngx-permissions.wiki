@@ -38,4 +38,9 @@ Full Example of usage
         expect(content.innerHTML).toEqual('123');
     }));
 });
+
+function detectChanges(fixture) {
+    tick();
+    fixture.detectChanges();
+}
 ```
