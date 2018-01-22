@@ -57,8 +57,8 @@ Or set of permissions separated by 'coma':
   </ng-template>
   
   <ng-template [ngxPermissionsExcept]="['MANAGER']" 
-  [ngxPermissionExceptThen]="thenBlock" 
-  [ngxPermissionExceptElse]="elseBlock">
+  [ngxPermissionsExceptThen]="thenBlock" 
+  [ngxPermissionsExceptElse]="elseBlock">
     </ng-template>
    <ng-template #elseBlock>
        <div>elseBlock</div>
@@ -69,8 +69,8 @@ Or set of permissions separated by 'coma':
    
    <ng-template
      [ngxPermissionsOnly]="['MANAGER']" 
-     [ngxPermissionOnlyThen]="thenBlock" 
-     [ngxPermissionOnlyElse]="elseBlock">
+     [ngxPermissionsOnlyThen]="thenBlock" 
+     [ngxPermissionsOnlyElse]="elseBlock">
        </ng-template>
       <ng-template #elseBlock>
           <div>elseBlock</div>
