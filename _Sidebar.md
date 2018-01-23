@@ -12,7 +12,7 @@ Usage with Angular router
 
 Common use cases 
 ----------------------------
-- [Common use cases routes](common-use-cases-router)
+- [Common use cases](common-use-cases)
 - [Lazy modules](Lazy-loading)
 
 Migration
