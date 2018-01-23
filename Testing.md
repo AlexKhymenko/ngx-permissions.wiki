@@ -15,7 +15,8 @@ Thats it.
 Full Example of usage
 
 
-```html describe('Permissions stub testing only original template', () => {
+```html 
+describe('Testing you component', () => {
     @Component({selector: 'test-comp',
         template: '<ng-template [ngxPermissionsExcept]="'ADMIN'"><div>123</div></ng-template>'})
     class TestComp {
