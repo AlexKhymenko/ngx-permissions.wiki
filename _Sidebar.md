@@ -4,7 +4,7 @@ Basics
 - [Managing permissions](Managing-permissions)
 - [Managing roles](Managing-roles)
 - [Controlling access in views](Controlling-access-in-views)
-- [Testing in component](Testing)
+- [Testing](Testing)
 
 
 Usage with Angular router 
