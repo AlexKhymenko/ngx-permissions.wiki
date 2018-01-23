@@ -8,9 +8,11 @@ _**NgxPermissionsRestrictStubDirective**_ will always resolve in **_false_** (us
 
 Just add **NgxPermissionsAllowStubDirective** or **NgxPermissionsRestrictStubDirective** to **configureTestingModule**
 
-`        TestBed.configureTestingModule({declarations: [TestComp, NgxPermissionsAllowStubDirective]});`
+`        TestBed.configureTestingModule({
+                          declarations: [YourComp, NgxPermissionsAllowStubDirective]
+         });`
 
-Thats it.
+That's it.
 
 Full Example of usage
 
