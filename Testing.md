@@ -6,11 +6,14 @@ _**NgxPermissionsAllowStubDirective**_ will always resolve in _**true**_(user al
 
 _**NgxPermissionsRestrictStubDirective**_ will always resolve in **_false_** (user have no permissions);
 
-Just add **NgxPermissionsAllowStubDirective** or **NgxPermissionsRestrictStubDirective** to declarations of **configureTestingModule**
+Just import and add **NgxPermissionsAllowStubDirective** or **NgxPermissionsRestrictStubDirective** to declarations of **configureTestingModule**
 
-`        TestBed.configureTestingModule({
-                          declarations: [YourComp, NgxPermissionsAllowStubDirective]
-         });`
+        
+`import { NgxPermissionsAllowStubDirective} from 'ngx-permissions';`
+
+`TestBed.configureTestingModule({`
+                          `declarations: [YourComp, NgxPermissionsAllowStubDirective]`
+         `});`
 
 That's it.
 
