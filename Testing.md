@@ -1,12 +1,12 @@
-This is draft for testing functionality
-
-For better testing experience library provides with 2 predefined directives _**NgxPermissionsAllowStubDirective,**_
+## Testing stub
+For better testing experience library provides with 2 predefined directives stubs _**NgxPermissionsAllowStubDirective,**_
  _**NgxPermissionsRestrictStubDirective**_
 
 _**NgxPermissionsAllowStubDirective**_ will always resolve in _**true**_(user always have all permissions);
+
 _**NgxPermissionsRestrictStubDirective**_ will always resolve in **_false_** (user have no permissions);
 
-Just add NgxPermissionsAllowStubDirective or NgxPermissionsRestrictStubDirective to **configureTestingModule**
+Just add **NgxPermissionsAllowStubDirective** or **NgxPermissionsRestrictStubDirective** to **configureTestingModule**
 
 `        TestBed.configureTestingModule({declarations: [TestComp, NgxPermissionsAllowStubDirective]});`
 
