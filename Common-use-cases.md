@@ -1,5 +1,12 @@
 ## Common use cases
 
+Overview
+----------------------------
+
+1. [Two guards when first make request for authorisation and gets permissions second checks for permissions
+](#Two-guards-when-first-make-request-for-authorisation-and-gets-permissions-second-checks-for-permissions)
+
+
 ### Two guards when first make request for authorisation and gets permissions second checks for permissions
 
 This method only works with `angular 4.3.2` or higher see https://github.com/angular/angular/issues/15670
