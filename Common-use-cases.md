@@ -5,7 +5,7 @@ Overview
 
 1. [Two guards when first make request for authorisation and gets permissions second checks for permissions
 ](#two-guards-when-first-make-request-for-authorisation-and-gets-permissions-second-checks-for-permissions)
-
+2. [Save permissions on page refresh](#save-permissions-on-page-refresh)
 
 ### Two guards when first make request for authorisation and gets permissions second checks for permissions
 
@@ -46,3 +46,4 @@ let routes = [
         )
     }
 ```
+### Save permissions on page refresh
