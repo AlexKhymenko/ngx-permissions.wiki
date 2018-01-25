@@ -31,7 +31,9 @@ Similarly to permissions we are gonna use here `RolesService` that exposes `addR
 
 ```typescript
 [...]
-
+//permissionNameA,B,C should be defined by permissions service
+//this.ngxPermissionsService.loadPermissions(["permissionNameA", "permissionNameB", "permissionNameC"])
+// If at least one is not available the check will fail.
 NgxRolesService
   .addRole('ROLE_NAME', ['permissionNameA', 'permissionNameB', 'permissionNameC', ...])
   
