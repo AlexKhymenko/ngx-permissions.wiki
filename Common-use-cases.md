@@ -4,7 +4,7 @@ Overview
 ----------------------------
 
 1. [Two guards when first make request for authorisation and gets permissions second checks for permissions
-](#Two-guards-when-first-make-request-for-authorisation-and-gets-permissions-second-checks-for-permissions)
+](#two-guards-when-first-make-request-for-authorisation-and-gets-permissions-second-checks-for-permissions)
 
 
 ### Two guards when first make request for authorisation and gets permissions second checks for permissions
