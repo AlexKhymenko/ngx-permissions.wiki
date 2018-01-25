@@ -1,4 +1,9 @@
-## Testing stub
+Overview
+----------------------------
+
+1. [Directive stubs](#directive-stub)
+
+## Directive stub
 For better testing experience library provides with 2 predefined directives stubs _**NgxPermissionsAllowStubDirective,**_
  _**NgxPermissionsRestrictStubDirective**_
 
