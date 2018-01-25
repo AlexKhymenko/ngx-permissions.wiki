@@ -47,3 +47,5 @@ let routes = [
     }
 ```
 ### Save permissions on page refresh
+
+When user refreshed the page all data is lost including permissions for that user. There are a lot of approaches depending on your business requirements. But most common is to save them to localStorage. And then load them from on application starts. 
