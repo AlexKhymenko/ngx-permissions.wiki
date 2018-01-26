@@ -51,13 +51,13 @@ let routes = [
 When user refreshed the page all data is lost including permissions for that user. There are a lot of approaches saving user permissions depending on your business requirements. But most common is to save them to [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage). And then load them from localStorage when an application starts. 
 
 
-`
+```
 login() {
        return authLogin().then((obj) => {
-           // or load here if you dont need second request
-           this.permissions.service.loadPermissions(obj.permissions);
            // Save permissions to localStorage.
-           localStorage.setItem('permissions', JSON.stringify(obj.permissions));       
+           localStorage.setItem('permissions', JSON.stringify(obj.permissions));
+
+           this.permissions.service.loadPermissions(obj.permissions);                
        })
    }
-`
+```
