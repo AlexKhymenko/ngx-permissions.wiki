@@ -171,7 +171,7 @@ Or you can provide custom function defined inside component or link function tha
     class TestComp {
         data: any;
         public disabledFunc(templateRef: TemplateRef<any>) {
-            templateRef.elementRef.nativeElement.nextSibling.setAttribute('disabled', true)
+             this.renderer2.setAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled', 'true');
         }
     }
 ```
@@ -189,6 +189,8 @@ It exposes two methods `setDefaultOnAuthorizedStrategy` and `setDefaultOnUnautho
 ```typescript
 
         this.ngxPermissionsConfigurationService.addPermissionStrategy('disable', (templateRef: TemplateRef) => {
+             this.renderer2.setAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled', 'true');
+              //or directly not recommended
              templateRef.elementRef.nativeElement.nextSibling.setAttribute('disabled', true)
         });
 
