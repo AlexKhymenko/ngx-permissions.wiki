@@ -80,6 +80,7 @@ export class LazyLoadedModule { }
     imports: [
         NgxPermissionsModule.forChild({
         permissionsIsolate: true, 
+        configurationIsolate: true,
         rolesIsolate: true})
     ]
 })
