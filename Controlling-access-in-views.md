@@ -187,7 +187,7 @@ Or you can provide custom function defined inside component or link function tha
 In some situations you may want to use different behaviour in all permission directives without the the need to add `authorisedStrategy` and `unauthorisedStrategy` everywhere across your code. To do that you should to use `NgxConfigurationService` available. 
 
 It exposes two methods `setDefaultOnAuthorizedStrategy` and `setDefaultOnUnauthorizedStrategy` that accepts as a string.
- Feel free to extend it and provide your own methods implementation there.
+ Feel free to extend it and provide your own methods implementation there. You can set up it in your main appComponent or before app starts. If it cant find strategy it will throw an error
 
 ```typescript
 
