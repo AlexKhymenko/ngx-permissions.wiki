@@ -3,6 +3,8 @@ Overview
 
 1. [Permission directive](#permission-directive)
   1. [Basic usage](#basic-usage)
+  2. [Custom behaviour](#custom-behaviour)
+
 
 Permission directive
 ----------------------------
@@ -136,3 +138,64 @@ Or just simply by *
            <div>thenBlock</div>
        </ng-template>
    ```
+
+### Custom behaviour 
+!!!NOT PUBLISHED
+
+By default permission directive is manipulating classes DOM elements by adding or removing element from DOM using `remove` and `show` behaviour strategies. But permission module exposes additional this 2 strategies or even custom function allowing to customize the way elements are being rendered or decorated.
+  
+Built in behaviours are stored in `NgxPermissionsPredefinedStrategies` enum value containing: 
+
+| Value            | Behaviour                                 | 
+| :--------------- | :---------------------------------------- |
+| `remove`         | Removes  element from DOM |
+| `show`           | Adds element to Dom                       |
+
+To use different strategy pass it as value to `authorisedStrategy` and `unauthorisedStrategy` params:
+
+```html
+<button  *ngxPermissionsOnly="'ADMIN'; authorisedStrategy: 'show'; unauthorisedStrategy: 'remove'">
+     <div>Show me</div>
+</button>
+
+```
+
+Or you can provide custom function defined inside component or link function that will be invoked based on authorization results:
+
+```typescript
+@Component({selector: 'test-comp',
+        template: `
+        <button  *ngxPermissionsOnly="'ADMIN'; authorisedStrategy: disabledFunc; unauthorisedStrategy: disabledFunc">
+            <div>123</div>
+         </button>`})
+    class TestComp {
+        data: any;
+        public disabledFunc(templateRef: TemplateRef<any>) {
+            templateRef.elementRef.nativeElement.nextSibling.setAttribute('disabled', true)
+        }
+    }
+```
+
+> :fire: **Important**   
+> Notice that functions are being passed as reference (without brackets `()`). It is required to allow later invocation. If you pass function with brackets, they simply won't work. 
+
+### Changing default directive behaviour
+
+In some situations you may want to use different behaviour in all permission directives without the the need to add `authorisedStrategy` and `unauthorisedStrategy` everywhere across your code. To do that you should to use `NgxConfigurationService` available. 
+
+It exposes two methods `setDefaultOnAuthorizedStrategy` and `setDefaultOnUnauthorizedStrategy` that accepts as a string.
+ Feel free to extend it and provide your own methods implementation there.
+
+```typescript
+
+        this.ngxPermissionsConfigurationService.addPermissionStrategy('disable', (templateRef: TemplateRef) => {
+             templateRef.elementRef.nativeElement.nextSibling.setAttribute('disabled', true)
+        });
+
+       this.ngxPermissionsConfigurationService.setDefaultOnAuthorizedStrategy('disable');
+
+       or 
+
+       this.ngxPermissionsConfigurationService.setDefaultOnUnauthorizedStrategy('disable')
+
+```
