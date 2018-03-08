@@ -140,7 +140,6 @@ Or just simply by *
    ```
 
 ### Custom behaviour 
-!!!NOT PUBLISHED
 
 By default permission directive is manipulating classes DOM elements by adding or removing element from DOM using `remove` and `show` behaviour strategies. But permission module exposes additional this 2 strategies or even custom function allowing to customize the way elements are being rendered or decorated.
   
