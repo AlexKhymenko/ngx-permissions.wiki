@@ -170,6 +170,9 @@ Or you can provide custom function defined inside component or link function tha
          </button>`})
     class TestComp {
         data: any;
+
+        constructor(private renderer2: Renderer2){}
+
         public disabledFunc(templateRef: TemplateRef<any>) {
              this.renderer2.setAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled', 'true');
         }
