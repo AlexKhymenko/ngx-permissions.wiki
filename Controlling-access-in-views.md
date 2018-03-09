@@ -164,7 +164,7 @@ Or you can provide custom function defined inside component or link function tha
 ```typescript
 @Component({selector: 'test-comp',
         template: `
-        <button  *ngxPermissionsOnly="'ADMIN'; authorisedStrategy: disabledFunc; unauthorisedStrategy: disabledFunc">
+        <button  *ngxPermissionsOnly="'ADMIN'; authorisedStrategy: disabledFunc; unauthorisedStrategy: enableFunc">
             <div>123</div>
          </button>`})
     class TestComp {
@@ -178,7 +178,10 @@ Or you can provide custom function defined inside component or link function tha
 
        // sometimes it can loose this reference so its better to write like this
        public disabledFunc = (templateRef: TemplateRef<any>) => {
-             this.renderer2.setAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled', 'true');
+             this.renderer2.removeAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled');
+        }
+        public enableFunc = (templateRef: TemplateRef<any>) => {
+                this.renderer2.removeAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled');
         }
     }
 ```
