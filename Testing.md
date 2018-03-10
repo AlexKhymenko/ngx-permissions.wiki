@@ -14,11 +14,14 @@ _**NgxPermissionsRestrictStubDirective**_ will always resolve in **_false_** (us
 Just import and add **NgxPermissionsAllowStubDirective** or **NgxPermissionsRestrictStubDirective** to declarations of **configureTestingModule**
 
         
-`import { NgxPermissionsAllowStubDirective} from 'ngx-permissions';`
+```
 
-`TestBed.configureTestingModule({`
+import { NgxPermissionsAllowStubDirective} from 'ngx-permissions';
+
+TestBed.configureTestingModule({`
                           `declarations: [YourComp, NgxPermissionsAllowStubDirective]`
-         `});`
+         `});
+```
 
 That's it.
 
