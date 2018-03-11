@@ -178,7 +178,7 @@ Or you can provide custom function defined inside component or link function tha
 
        // sometimes it can loose this reference so its better to write like this
        public disabledFunc = (templateRef: TemplateRef<any>) => {
-             this.renderer2.removeAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled');
+             this.renderer2.setAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled', 'true');
         }
         public enableFunc = (templateRef: TemplateRef<any>) => {
                 this.renderer2.removeAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled');
