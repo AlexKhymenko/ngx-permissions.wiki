@@ -25,7 +25,7 @@ Permission directive accepts several attributes:
 | `(permissionsUnauthorized)` | EventEmitter       | EventEmitter emitted when unAuthorized                       |
 ### Basic usage
 
-Directives accepts either single permission that has to be met in order to display it's content,
+Directives accepts either single permission or roles that has to be met in order to display it's content,
 You can use both `ngxPermissionsOnly` and `ngxPermissionsExcept` at the same time:
  
 ```html
