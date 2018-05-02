@@ -6,6 +6,7 @@ Overview
 1. [Two guards when first make request for authorisation and gets permissions second checks for permissions
 ](#two-guards-when-first-make-request-for-authorisation-and-gets-permissions-second-checks-for-permissions)
 2. [Save permissions on page refresh](#save-permissions-on-page-refresh)
+3. [Disable element](#disable-element)
 
 ### Two guards when first make request for authorisation and gets permissions second checks for permissions
 
@@ -60,4 +61,38 @@ login() {
            this.permissions.service.loadPermissions(obj.permissions);                
        })
    }
+```
+
+
+### Disable element
+
+To disable element specify disable and enable function in your main component 
+```
+this.ngxPermissionsConfigurationService.addPermissionStrategy('disable', (templateRef: TemplateRef) => {
+             this.renderer2.setAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled', 'true');
+              //or directly not recommended
+             templateRef.elementRef.nativeElement.nextSibling.setAttribute('disabled', true)
+        });
+
+
+this.ngxPermissionsConfigurationService.addPermissionStrategy('enable', (templateRef: TemplateRef) => {
+             this.renderer2.removeAttribute(tF.elementRef.nativeElement.nextSibling, 'disabled');
+        });
+```
+
+Then You can use this strategy with ngxPermissions directive
+
+```
+<button  *ngxPermissionsOnly="'ADMIN'; authorisedStrategy: 'enable'; unauthorisedStrategy: 'disable'">
+            <div>Admin will only see this</div>
+</button>
+```
+
+You can also set disable and enable as default behavior 
+```
+ this.ngxPermissionsConfigurationService.setDefaultOnAuthorizedStrategy('enable');
+
+      or
+
+ this.ngxPermissionsConfigurationService.setDefaultOnUnauthorizedStrategy('disable')
 ```
