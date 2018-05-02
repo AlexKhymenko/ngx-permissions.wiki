@@ -99,6 +99,6 @@ But Be sure to specify 'enable' and 'disable' functions above with ngxPermission
 
 
 <button  *ngxPermissionsOnly="'ADMIN'">
-            <div>Admin will only see this</div>
+            <div>This button will be disabled if user has no permissions or role 'admin'</div>
 </button>
 ```
