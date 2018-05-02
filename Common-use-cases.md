@@ -88,11 +88,17 @@ Then You can use this strategy with ngxPermissions directive
 </button>
 ```
 
-You can also set disable and enable as default behavior 
+You can also set disable and enable as default behavior then you don't need to specify authorisedStrategy with directive.
+But Be sure to specify 'enable' and 'disable' functions above with ngxPermissionsConfigurationService.addPermissionStrategy. 
 ```
  this.ngxPermissionsConfigurationService.setDefaultOnAuthorizedStrategy('enable');
 
       or
 
  this.ngxPermissionsConfigurationService.setDefaultOnUnauthorizedStrategy('disable')
+
+
+<button  *ngxPermissionsOnly="'ADMIN'">
+            <div>Admin will only see this</div>
+</button>
 ```
