@@ -20,3 +20,4 @@ Migration
 ----------------------------
 
 - [0.1 to 1.x](Migration-guide-0.1-to-1.x)
+- [Version dependencies](Version-dependencies)
