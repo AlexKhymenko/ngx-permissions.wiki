@@ -1,7 +1,8 @@
-With version 5 minimal rxjs dependency 6.0
+Library Version 5 minimal rxjs 6.0, angular 6;
 
-With version 4 minimal rxjs dependency 5.5
+Library Version 4 minimal rxjs 5.5, angular 4,5;
 
-Version 2,3,4,5 for angular 4/5.
- 
-Version 1 for angular 2/4
+Library Version 2,3 minimal rxjs 5.0 angular 4,5;
+
+Library Version 1, angular 2,4;
+
