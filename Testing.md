@@ -18,9 +18,9 @@ Just import and add **NgxPermissionsAllowStubDirective** or **NgxPermissionsRest
 
 import { NgxPermissionsAllowStubDirective} from 'ngx-permissions';
 
-TestBed.configureTestingModule({`
-                          `declarations: [YourComp, NgxPermissionsAllowStubDirective]`
-         `});
+TestBed.configureTestingModule({
+             declarations: [YourComp, NgxPermissionsAllowStubDirective]
+         });
 ```
 
 That's it.
