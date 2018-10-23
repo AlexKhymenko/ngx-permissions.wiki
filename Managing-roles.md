@@ -11,6 +11,7 @@ Overview
 2. [Defining roles](#defining-roles)
   1. [Individual roles](#individual-roles)
   2. [Multiple roles](#multiple-roles)
+  3. [Roles with permissions](#roles-with-permissions)
 3. [Removing roles](#removing-roles)
 4. [Getting all roles](#getting-all-roles)
 
@@ -92,6 +93,22 @@ NgxRolesService
         return this.sessionService.checkSessions().toPromise();
     }
   });
+```
+
+
+### Roles with permissions
+NOT YET AVAILABLE
+
+`addRoleWithPermissions` function - add roles with permissions preloaded.<br/>
+
+The difference between `addRole` and `addRoleWithPermissions`:<br/>
+
+`addRole` doesn't load permissions.<br/>
+`addRoleWithPermissions` load permissions.
+
+```typescript
+NgxRolesService
+  .addRoleWithPermissions('ROLE_NAME', ['permissionNameA', 'permissionNameB', 'permissionNameC', ...])
 ```
 
 > :bulb: **Note**   
