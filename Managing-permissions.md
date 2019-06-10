@@ -103,9 +103,8 @@ It also have to return one of values to properly represent results:
 | Invalid                | [`false`\|`Promise.reject() or Promise.resolve(false)`]   |
 ### Multiple permissions
 
-To define multiple permissions  method `loadPermissions` can be used. The only 
-difference from `definePermission` is that it accepts `Array` of permission names instead of single one. 
-
+To define multiple permissions  method `loadPermissions` can be used. 
+The difference between `loadPermissions` and `addPermission`. LoadPermission will remove older permissions and pass only new;
 
 Often meet example of usage is set of permissions (e.g. received from server after user login) that you will iterate over to 
 check if permission is valid.
@@ -117,7 +116,7 @@ NgxPermissionsService.loadPermissions(permissions, (permissionName, permissionSt
     return !!permissionStore[permissionName];
 }) 
 ```
-NOTE: This method will remove older permissions and pass only new;
+> :bulb: **Note** : This method will remove older permissions and pass only new;
 
 Removing permissions
 ----------------------------
