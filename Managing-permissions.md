@@ -122,10 +122,10 @@ NOTE: This method will remove older permissions and pass only new;
 Removing permissions
 ----------------------------
 
-You can easily remove **all** permissions form the `NgxPermissionsService` (e.g. after user logged out or switched profile) by calling:  
+You can easily remove _**ALL**_ permissions form the `NgxPermissionsService` (e.g. after user logged out or switched profile) by calling:  
 
 ```typescript
-NgxPermissionsService.flushPermissions();
+NgxPermissionsService.flushPermissions();           - removes ALL permissions
 ```
 
 Alternatively you can use `removePermission` to delete defined permissions manually:
