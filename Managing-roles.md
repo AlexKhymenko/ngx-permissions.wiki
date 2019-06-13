@@ -38,11 +38,11 @@ Similarly to permissions we are gonna use here `RolesService` that exposes `addR
 NgxRolesService
   .addRole('ROLE_NAME', ['permissionNameA', 'permissionNameB', 'permissionNameC', ...])
   
-NgxRolesService.addRole('Guest', () => {
+NgxRolesService.addRole('Guest', (roleName, roleObject) => {
       return this.sessionService.checkSession().toPromise();
   }); 
 
-NgxRolesService.addRole('Guest', () => {
+NgxRolesService.addRole('Guest', (roleName, roleObject) => {
       return true;
   }); 
 ```
