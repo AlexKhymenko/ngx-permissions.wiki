@@ -33,7 +33,7 @@ NgxRolesService
 
 _**This doesn't mean add read and write permissions to the system**_
 
-_**This means that the user should have _**read and write**_ permission already loaded to make this line work**_
+_**This means that the user should have _**both**_  _**read and write**_ permission already loaded to make this line work**_
 
 `<a *ngxPermissionsOnly="['ADMIN']" href="#" data-toggle="modal"></a>`
 
