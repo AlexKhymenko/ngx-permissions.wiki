@@ -7,6 +7,7 @@ Overview
 ](#two-guards-when-first-make-request-for-authorisation-and-gets-permissions-second-checks-for-permissions)
 2. [Save permissions on page refresh](#save-permissions-on-page-refresh)
 3. [Disable element](#disable-element)
+3. [Confusion with roles](#confusion-with-roles)
 
 ### Two guards when first make request for authorisation and gets permissions second checks for permissions
 
@@ -102,3 +103,31 @@ But Be sure to specify 'enable' and 'disable' functions above with ngxPermission
             <div>This button will be disabled if user has no permissions or role 'admin'</div>
 </button>
 ```
+
+### Confusion with roles
+
+Given 
+
+NgxRolesService
+.addRoles({
+'USER': ['canReadInvoices'],
+'ADMIN': ['canReadInvoices', 'canEditInvoices', 'canUploadImages'],
+'MANAGER': ['canEditInvoices'],
+});
+
+based on comment yd021976 Thank to him a lot
+Hi, if I can help :
+
+If you use "roles", then use in your template the role name to check permissions
+e.g, according to the @cubet-rahul code sample: <a *ngxPermissionsOnly="['ADMIN']" href="#" data-toggle="modal"></a>
+This will allow "ADMIN" role only, but all permissions of ADMIN role
+
+If you use "permissions", then use "permission name" in your template
+e.g, according to the @cubet-rahul code sample: <a *ngxPermissionsOnly="['canEditInvoices']" href="#" data-toggle="modal"></a>
+this will allow users that have "canEditInvoices", no matter of their roles
+
+In addition, if this doesn't fit your needs, you can provide a validation function when defining role and/or permission.
+Example:
+NgxRolesService.addRole('ADMIN",()=>{ check whatever you want and return boolean })
+
+Hope it helps
