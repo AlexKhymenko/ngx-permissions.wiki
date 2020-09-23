@@ -60,7 +60,8 @@ in this case this lines will work
 
 
 > :bulb: **Note**   
-> 
+> If You have only names like USER, ADMIN without permissions inside like _**read**_, **_write_**. Its better to use permissions USER, ADMIN in this case this.ngxPermissionsService.loadPermissions(["USER", "ADMIN"])
+
 ----------------------------
 
 ### Individual roles
