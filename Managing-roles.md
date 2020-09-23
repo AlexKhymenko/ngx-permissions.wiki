@@ -246,4 +246,13 @@ In addition, if this doesn't fit your needs, you can provide a validation functi
 Example: 
 `NgxRolesService.addRole('ADMIN",()=>{ check whatever you want and return boolean })`
 
+
+If You have more problems with roles please look into this issues 
+
+https://github.com/AlexKhymenko/ngx-permissions/issues/80
+
+https://github.com/AlexKhymenko/ngx-permissions/issues/58
+
+If You have even more please create issue. Or just change the library so it will suit Your needs.
+
 Hope it helps
