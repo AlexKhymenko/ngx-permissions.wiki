@@ -253,6 +253,8 @@ https://github.com/AlexKhymenko/ngx-permissions/issues/80
 
 https://github.com/AlexKhymenko/ngx-permissions/issues/58
 
+https://github.com/AlexKhymenko/ngx-permissions/issues/80#issuecomment-576334910
+
 If You have even more please create issue. Or just change the library so it will suit Your needs.
 
 Hope it helps
