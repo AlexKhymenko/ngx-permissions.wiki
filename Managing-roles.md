@@ -194,6 +194,9 @@ Alternatively you can use `removeRole` to delete defined role manually:
 ```typescript
 NgxRolesService.removeRole('USER');
 ```
+ > :fire: **Important**   
+This line will not remove permissions of user.
+
 
 Getting all roles
 ----------------------------
