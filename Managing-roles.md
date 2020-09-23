@@ -34,7 +34,7 @@ NgxRolesService
 
 `<a *ngxPermissionsOnly="['ADMIN']" href="#" data-toggle="modal"></a>`
 
-Its possible to do be two ways
+Its possible to do in two ways
 
 1. Create role with already preloaded permissions
 ```typescript
