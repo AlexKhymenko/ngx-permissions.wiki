@@ -21,12 +21,46 @@ Introduction
 By definition a role is a named set of abilities (permissions) by which a specific group of users is identified. 
 So for example `USER` or `ANONYMOUS` would be roles and not permissions. We can represent our `USER` role as a group of permissions that the role should be able to perform. For example: `listArticles`, `editArticles` and other custom server/browser validated privileges.    
 
+Be aware roles are for `and operator(&&)` between permissions. The whole library is based on permissions.
+so this line 
+
+```typescript
+NgxRolesService
+  .addRole('ADMIN', ['read', 'write']);
+```
+ This means that the user should have _**read and write**_ permission to make this line work 
+
+`<a *ngxPermissionsOnly="['ADMIN']" href="#" data-toggle="modal"></a>`
+Its possible to do be two ways
+
+1. add permissions
+```typescript
+this.ngxPermissionsService.loadPermissions(['read', 'write'])
+```
+and then add role
+
+```typescript
+NgxRolesService
+  .addRole('ADMIN', ['read', 'write']);
+```
+
+2. Create role with already preloaded permissions
+```typescript
+NgxRolesService
+  .addRoleWithPermissions('ADMIN', ['read', 'write']);
+```
+in this case this lines will work 
+
+`<a *ngxPermissionsOnly="['ADMIN']" href="#" data-toggle="modal"></a>`
+
+`<a *ngxPermissionsOnly="['read']" href="#" data-toggle="modal"></a>`
+
 > :bulb: **Note**   
 > It's a good convention to name roles with UPPER_CASE, so roles like `ACCOUNTANT` or `ADMIN` are easier to distinguish from permissions.
 
 
 > :bulb: **Note**   
-> Be aware roles are for `and operator(&&)` between permissions. The whole library is based on permissions.
+> 
 ----------------------------
 
 ### Individual roles
@@ -50,11 +84,11 @@ NgxRolesService.addRole('Guest', (roleName, roleObject) => {
       return true;
   }); 
 
-//Alternative You can add them with role
+//Alternative You can add permissions with role at the same time
 NgxRolesService
   .addRoleWithPermissions('ROLE_NAME', ['permissionNameA', 'permissionNameB', 'permissionNameC', ...])
 
-//or multiple at once
+//or multiple permissions with roles at once
 NgxRolesService    
   .addRolesWithPermissions({
     'USER': ['canReadInvoices'],
