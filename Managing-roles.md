@@ -124,6 +124,12 @@ The difference between `addRole` and `addRoleWithPermissions`:<br/>
 ```typescript
 NgxRolesService
   .addRoleWithPermissions('ROLE_NAME', ['permissionNameA', 'permissionNameB', 'permissionNameC', ...])
+
+NgxRolesService    
+  .addRolesWithPermissions({
+    'USER': ['canReadInvoices'],
+    'ADMIN': ['canReadInvoices','canEditInvoices','canUploadImages']
+  });
 ```
 
 > :bulb: **Note**   
