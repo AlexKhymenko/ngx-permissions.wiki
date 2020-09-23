@@ -21,14 +21,16 @@ Introduction
 By definition a role is a named set of abilities (permissions) by which a specific group of users is identified. 
 So for example `USER` or `ANONYMOUS` would be roles and not permissions. We can represent our `USER` role as a group of permissions that the role should be able to perform. For example: `listArticles`, `editArticles` and other custom server/browser validated privileges.    
 
-Be aware roles are for `and operator(&&)` between permissions. The whole library is based on permissions.
+ > :fire: **Important**   
+
+Roles are for `and operator(&&)` between permissions. The whole library is based on permissions.
 so this line 
 
 ```typescript
 NgxRolesService
   .addRole('ADMIN', ['read', 'write']);
 ```
- This means that the user should have _**read and write**_ permission to make this line work 
+ This means that the user should have _**read and write**_ permission already loaded to make this line work 
 
 `<a *ngxPermissionsOnly="['ADMIN']" href="#" data-toggle="modal"></a>`
 Its possible to do be two ways
