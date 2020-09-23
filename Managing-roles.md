@@ -24,7 +24,9 @@ So for example `USER` or `ANONYMOUS` would be roles and not permissions. We can 
 > :bulb: **Note**   
 > It's a good convention to name roles with UPPER_CASE, so roles like `ACCOUNTANT` or `ADMIN` are easier to distinguish from permissions.
 
-Defining roles
+
+> :bulb: **Note**   
+> Be aware roles are for `and operator(&&)` between permissions. The whole library is based on permissions.
 ----------------------------
 
 ### Individual roles
