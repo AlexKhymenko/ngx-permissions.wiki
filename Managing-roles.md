@@ -32,6 +32,7 @@ Similarly to permissions we are gonna use here `RolesService` that exposes `addR
 
 ```typescript
 [...]
+
 //permissionNameA,B,C should be defined by permissions service
 //this.ngxPermissionsService.loadPermissions(["permissionNameA", "permissionNameB", "permissionNameC"])
 // If at least one is not available the check will fail.
@@ -45,6 +46,17 @@ NgxRolesService.addRole('Guest', (roleName, roleObject) => {
 NgxRolesService.addRole('Guest', (roleName, roleObject) => {
       return true;
   }); 
+
+//Alternative You can add them with role
+NgxRolesService
+  .addRoleWithPermissions('ROLE_NAME', ['permissionNameA', 'permissionNameB', 'permissionNameC', ...])
+
+//or multiple at once
+NgxRolesService    
+  .addRolesWithPermissions({
+    'USER': ['canReadInvoices'],
+    'ADMIN': ['canReadInvoices','canEditInvoices','canUploadImages']
+  });
 ```
 
 Validation function are injected with any angular services. There are 2 local injectables available that can be used to implement more complex validation logic.
@@ -97,9 +109,9 @@ NgxRolesService
 
 
 ### Roles with permissions
-NOT YET AVAILABLE
 
 `addRoleWithPermissions` function - add roles with permissions preloaded.<br/>
+`addRolesWithPermissions` function - add roles with permissions preloaded.<br/>
 
 The difference between `addRole` and `addRoleWithPermissions`:<br/>
 
@@ -120,6 +132,12 @@ To remove **all** roles use `flushRoles` method:
 
 ```typescript
 NgxRolesService.flushRoles();
+```
+
+To remove **all** roles and permissions `flushRolesAndPermissions` method:  
+
+```typescript
+NgxRolesService.flushRolesAndPermissions();
 ```
 
 Alternatively you can use `removeRole` to delete defined role manually:
