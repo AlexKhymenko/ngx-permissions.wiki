@@ -33,9 +33,16 @@ NgxRolesService
  This means that the user should have _**read and write**_ permission already loaded to make this line work 
 
 `<a *ngxPermissionsOnly="['ADMIN']" href="#" data-toggle="modal"></a>`
+
 Its possible to do be two ways
 
-1. add permissions
+1. Create role with already preloaded permissions
+```typescript
+NgxRolesService
+  .addRoleWithPermissions('ADMIN', ['read', 'write']);
+```
+
+2. add permissions
 ```typescript
 this.ngxPermissionsService.loadPermissions(['read', 'write'])
 ```
@@ -46,11 +53,7 @@ NgxRolesService
   .addRole('ADMIN', ['read', 'write']);
 ```
 
-2. Create role with already preloaded permissions
-```typescript
-NgxRolesService
-  .addRoleWithPermissions('ADMIN', ['read', 'write']);
-```
+
 in this case this lines will work 
 
 `<a *ngxPermissionsOnly="['ADMIN']" href="#" data-toggle="modal"></a>`
