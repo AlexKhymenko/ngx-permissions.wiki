@@ -10,7 +10,7 @@
 4. [Implemented Guards](#implemented-guards)   
   1. [Can Activate Guard](#can-activate-guard) 
   2. [Can Load Guard](#can-load-guard)
-  3. [Can Activate Child Guard]($can-activate-child-guard)
+  3. [Can Activate Child Guard](#can-activate-child-guard)
 5. [Common use cases](#common-use-cases)
   1. [Two guards when first make request for authorisation and gets permissions second checks for permissions](#two-guards-when-first-make-request-for-authorisation-and-gets-permissions-second-checks-for-permissions)
 
