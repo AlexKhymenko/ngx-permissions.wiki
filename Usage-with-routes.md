@@ -7,6 +7,8 @@
   1. [Single rule redirection](#single-redirection-rule)
   2. [Multiple rule redirection](#multiple-redirection-rules)  
   3. [Dynamic redirection rules](#dynamic-redirection-rules)
+  3. [Default redirection in configuration service](#default-redirection-configuration-service)
+
 4. [Implemented Guards](#implemented-guards)   
   1. [Can Activate Guard](#can-activate-guard) 
   2. [Can Load Guard](#can-load-guard)
@@ -442,6 +444,24 @@ export function redirectToFunc(rejectedPermissionName: string, activateRouteSnap
 redirectTo: redirectToFunc
 ```
 ----------------------------
+default-redirection-configuration-service
+### Default redirection configuration service
+Also its possible to set up default redirection in configuration service
+
+```typescript
+          this.ngxConfigurationService.defaultRedirectTo = 'login'
+```
+
+or as a function 
+
+```typescript 
+        function loginRedirect(activateRouteSnapshot: ActivatedRouteSnapshot,
+                               routerStateSnapshot: RouterStateSnapshot) {
+            return 'login';
+        }
+
+      this.ngxConfigurationService.defaultRedirectTo = loginRedirect
+```
 
 ## Implemented Guards
 
