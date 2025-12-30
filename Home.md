@@ -1,19 +1,6 @@
 Permission helps you gain control of your routes, by using simple concepts for you to decide who can access them.
 
 
-## Disclaimer
-```diff
-- This library is PROHIBITED to use with russians projects or russians or belarusians 
-```
-
-reason https://9gag.com/gag/a41zRvw and many more
-
-If You can help Ukrainian army https://bank.gov.ua/en/about/support-the-armed-forces
-
-Humanitarian aid https://bank.gov.ua/en/about/humanitarian-aid-to-ukraine
-
-Any help is welcomed.
-
 ## YouTube
 I'm working on tutorial for the library will add more video with time. This is my first videos [YouTube](https://www.youtube.com/playlist?list=PLHw3vRAUIqUOLqBpoR-eYvZxiPGPh18y5)
 
@@ -63,6 +50,26 @@ import { NgxPermissionsModule } from 'ngx-permissions';
 })
 export class AppModule { }
 ```
+
+If you are using angular above 19 
+```typescript
+    import {
+        ApplicationConfig,
+        importProvidersFrom,
+        provideZoneChangeDetection,
+    } from '@angular/core';
+    import { NgxPermissionsModule } from 'ngx-permissions';
+    
+    export const appConfig: ApplicationConfig = {
+    providers: [
+            provideZoneChangeDetection({ eventCoalescing: true }),
+            provideHttpClient(),
+            provideRouter(routes),
+            provideAnimationsAsync(),
+            importProvidersFrom(NgxPermissionsModule.forRoot()),
+        ],
+    };
+````
 
 SharedModule
 
